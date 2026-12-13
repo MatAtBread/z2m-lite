@@ -129,7 +129,9 @@ type FreeHouseTRV1 = {
 type FreeHouseCH4 = {
   topic: `FreeHouse/CH4`;
   payload: {
-    meta: FreeHouseDeviceStatus<'CH4'>;
+    meta: FreeHouseDeviceStatus<'CH4'> & {
+      ip?: string; // CH4 devices are on the WiFi network directly, rather than via a hub
+    };
     mode: 'on' | 'off' | 'clock';
     pause: boolean;
   }

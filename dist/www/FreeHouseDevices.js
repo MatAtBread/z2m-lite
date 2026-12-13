@@ -81,6 +81,7 @@ const FreeHouseDevice = BaseDevice.extended({
 const CH4 = FreeHouseDevice.extended({
     styles: `#paused {
       margin-left: 0.5em;
+      cursor: pointer;
       color: rgb(169, 126, 255);
       width: 8em;
       white-space: break-spaces;
@@ -166,8 +167,13 @@ const CH4 = FreeHouseDevice.extended({
             td({
                 id: 'paused',
                 colSpan: 3,
-                onclick: null
-            }, this.payload.pause.map(t => t ? 'Paused (no radiators are on)' : '')),
+                // Open the device's own web UI
+                onclick: () => {
+                    const ip = this.payload.valueOf()?.meta?.ip?.valueOf();
+                    if (ip)
+                        window.open('http://' + ip, this.id);
+                }
+            }, this.payload.pause.map(t => t ? 'Paused (no radiators are on)' : 'Running')),
             td()
         ];
     }
