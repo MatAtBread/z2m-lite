@@ -120,6 +120,7 @@ type FreeHouseTRV1 = {
     current_heating_setpoint: number;
     is_charging: boolean;
     system_mode: "heat" | "auto" | "off" | "sleep"
+    sleep_time: number; // Seconds between wake-ups
     local_temperature: number;
     local_temperature_calibration: number;
     position: number,

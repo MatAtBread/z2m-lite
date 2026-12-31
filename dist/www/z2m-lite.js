@@ -233,8 +233,13 @@ window.onload = async () => {
                         devices.append(FreeHouseModels[p.info.model]({ id, mqtt, payload: { meta: p } }));
                         devices.sort();
                     }
-                    if (devices.ids[id])
-                        devices.ids[id].style.opacity = p.lastSeen > 90000 /* 15 mins */ ? "0.5" : "1";
+                    if (devices.ids[id]) {
+                        // Dim devices that have missed 3 wake-ups. sleep_time is absent (so they show dimmed) for
+                        // non-TRV1 devices, and until the TRV1's own message has arrived
+                        const { sleep_time = 0 } = devices.ids[id].payload.valueOf();
+                        const timeout = sleep_time * 3 * 1000; // p.lastSeen is ms since last contact
+                        devices.ids[id].style.opacity = p.lastSeen > timeout ? "0.5" : "1";
+                    }
                 }
             }
             else if (parts.length === 2) {
