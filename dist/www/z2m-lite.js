@@ -234,11 +234,11 @@ window.onload = async () => {
                         devices.sort();
                     }
                     if (devices.ids[id]) {
-                        // Dim devices that have missed 3 wake-ups. sleep_time is absent (so they show dimmed) for
-                        // non-TRV1 devices, and until the TRV1's own message has arrived
-                        const { sleep_time = 0 } = devices.ids[id].payload.valueOf();
-                        const timeout = sleep_time * 3 * 1000; // p.lastSeen is ms since last contact
-                        devices.ids[id].style.opacity = p.lastSeen > timeout ? "0.5" : "1";
+                        // Dim devices that have missed 3 wake-ups. sleep_time is absent for non-TRV1 devices, and
+                        // until the TRV1's own message has arrived, in which case we can't tell, so don't dim
+                        const { sleep_time } = devices.ids[id].payload.valueOf();
+                        const missed = sleep_time !== undefined && p.lastSeen > sleep_time * 3 * 1000; // p.lastSeen is ms since last contact
+                        devices.ids[id].style.opacity = missed ? "0.5" : "1";
                     }
                 }
             }
